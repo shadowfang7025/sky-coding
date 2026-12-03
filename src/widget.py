@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import datetime
 
 from src.masks import get_mask_account, get_mask_card_number
 
@@ -29,6 +29,6 @@ def get_date(date_and_time: str) -> str:
     try:
         date_raw_formatted = datetime.fromisoformat(date_and_time)
     except ValueError as exc_info:
-        raise ValueError(f"Invalid ISO date") from exc_info
+        raise ValueError("Invalid ISO date") from exc_info
     date_formatted = date_raw_formatted.strftime(format_template)
     return date_formatted
