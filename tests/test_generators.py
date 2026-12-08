@@ -37,8 +37,9 @@ def test_transaction_descriptions(transactions: list[dict], description_texts: l
         assert (next(descriptions)) == description_texts[i]
 
 
-def test_transaction_descriptions_insufficient_transactions(transactions: list[dict],
-                                                            description_texts: list[str]) -> None:
+def test_transaction_descriptions_insufficient_transactions(
+    transactions: list[dict], description_texts: list[str]
+) -> None:
     descriptions = transaction_descriptions(transactions)
     for i in range(5):
         assert (next(descriptions)) == description_texts[i]
