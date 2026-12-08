@@ -1,8 +1,10 @@
 import pytest
 
-#Фикстуры к ДЗ 11.1
+# Фикстуры к ДЗ 11.1
+
+
 @pytest.fixture
-def transactions():
+def transactions() -> list[dict]:
     return [
         {
             "id": 939719570,
@@ -53,7 +55,7 @@ def transactions():
 
 
 @pytest.fixture
-def filtered_rub_transactions():
+def filtered_rub_transactions() -> list[dict]:
     return [
         {
             "id": 873106923,
@@ -77,7 +79,7 @@ def filtered_rub_transactions():
 
 
 @pytest.fixture
-def filtered_usd_transactions():
+def filtered_usd_transactions() -> list[dict]:
     return [
         {
             "id": 939719570,
@@ -101,7 +103,7 @@ def filtered_usd_transactions():
 
 
 @pytest.fixture
-def description_texts():
+def description_texts() -> list[str]:
     return [
         "Перевод организации",
         "Перевод со счета на счет",
@@ -110,8 +112,9 @@ def description_texts():
         "Перевод организации"
     ]
 
+
 @pytest.fixture
-def card_nums_1_to_5():
+def card_nums_1_to_5() -> list[str]:
     return [
         "0000 0000 0000 0001",
         "0000 0000 0000 0002",
@@ -120,8 +123,9 @@ def card_nums_1_to_5():
         "0000 0000 0000 0005",
     ]
 
+
 @pytest.fixture
-def card_nums_last_5():
+def card_nums_last_5() -> list[str]:
     return [
         "9999 9999 9999 9995",
         "9999 9999 9999 9996",

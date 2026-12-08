@@ -31,13 +31,14 @@ def test_filter_by_currency_empty_list() -> None:
 
 
 # Тесты функции, выводящей тексты описаний транзакций
-def test_transaction_descriptions(transactions: list[dict], description_texts) -> None:
+def test_transaction_descriptions(transactions: list[dict], description_texts: list[str]) -> None:
     descriptions = transaction_descriptions(transactions)
     for i in range(5):
         assert (next(descriptions)) == description_texts[i]
 
 
-def test_transaction_descriptions_insufficient_transactions(transactions: list[dict], description_texts) -> None:
+def test_transaction_descriptions_insufficient_transactions(transactions: list[dict],
+                                                            description_texts: list[str]) -> None:
     descriptions = transaction_descriptions(transactions)
     for i in range(5):
         assert (next(descriptions)) == description_texts[i]
@@ -54,11 +55,11 @@ def test_transaction_descriptions_empty_list() -> None:
 
 
 # Тесты функции-генератора номеров банковских карт
-def test_card_number_generator_first_five(card_nums_1_to_5) -> None:
+def test_card_number_generator_first_five(card_nums_1_to_5: list[str]) -> None:
     for card_number in card_number_generator(1, 5):
         assert card_number in card_nums_1_to_5
 
 
-def test_card_number_generator_last_five(card_nums_last_5) -> None:
+def test_card_number_generator_last_five(card_nums_last_5: list[str]) -> None:
     for card_number in card_number_generator(9999999999999995, 9999999999999999):
         assert card_number in card_nums_last_5

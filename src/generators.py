@@ -81,7 +81,7 @@ transactions = (
 )
 
 
-def filter_by_currency(transactions: list[dict], currency_code) -> Iterator[dict]:
+def filter_by_currency(transactions: list[dict], currency_code: str) -> Iterator[dict]:
     """Выдаёт транзакции из списка, фильтруя по заданной валюте."""
     filtered_transactions = [t for t in transactions if t["operationAmount"]["currency"]["code"] == currency_code]
     if not filtered_transactions:
@@ -112,11 +112,12 @@ descriptions = transaction_descriptions(transactions)
 for _ in range(5):
     print(next(descriptions))
 
-def card_number_generator (start: int, stop: int) -> Iterator[str]:
+
+def card_number_generator(start: int, stop: int) -> Iterator[str]:
     len_card_number = 16
     while start <= stop:
         card_number_str = "0" * (len_card_number - len(str(start))) + str(start)
-        card_number_spaced =  " ".join(card_number_str[i: i+4] for i in range(0, len(card_number_str), 4))
+        card_number_spaced = " ".join(card_number_str[i: i + 4] for i in range(0, len(card_number_str), 4))
         yield card_number_spaced
         start += 1
 
