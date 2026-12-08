@@ -4,7 +4,7 @@ import pytest
 
 
 @pytest.fixture
-def transactions() -> list[dict]:
+def transactions_for_tests() -> list[dict]:
     return [
         {
             "id": 939719570,

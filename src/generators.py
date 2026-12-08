@@ -49,9 +49,9 @@ transactions = [
 ]
 
 
-def filter_by_currency(transactions: list[dict], currency_code: str) -> Iterator[dict]:
+def filter_by_currency(transactions_list: list[dict], currency_code: str) -> Iterator[dict]:
     """Выдаёт транзакции из списка, фильтруя по заданной валюте."""
-    filtered_transactions = [t for t in transactions if t["operationAmount"]["currency"]["code"] == currency_code]
+    filtered_transactions = [t for t in transactions_list if t["operationAmount"]["currency"]["code"] == currency_code]
     if not filtered_transactions:
         raise ValueError("No transactions found")
     else:
@@ -64,9 +64,9 @@ for _ in range(2):
     print(next(usd_transactions))
 
 
-def transaction_descriptions(transactions: list[dict]) -> Iterator[str]:
+def transaction_descriptions(transactions_list: list[dict]) -> Iterator[str]:
     """Генератор: по очереди выдаёт описание каждой операции."""
-    descriptions_list = [t for i, t in enumerate(transactions) if t["description"] is not None]
+    descriptions_list = [t for i, t in enumerate(transactions_list) if t["description"] is not None]
     if not descriptions_list:
         raise ValueError("No descriptions found")
     else:
