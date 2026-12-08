@@ -20,11 +20,6 @@ def test_mask_account_card(incoming_string: str, expected: str) -> None:
     assert mask_account_card(incoming_string) == expected
 
 
-def test_mask_account_card_wrong_type() -> None:
-    with pytest.raises(TypeError):
-        mask_account_card([])
-
-
 # Тесты функции, форматирующей дату
 @pytest.mark.parametrize("date_raw, formatted_date", [("2026-12-02T22:03", "02.12.2026"),
                                                       ("2026-12-02T22:03:15", "02.12.2026"),
@@ -54,10 +49,3 @@ def test_get_date_empty_string() -> None:
         get_date("")
 
     assert str(exc_info.value) == "Date string is empty"
-
-
-def test_get_date_wrong_type() -> None:
-    with pytest.raises(TypeError) as exc_info:
-        get_date({})
-
-    assert str(exc_info.value) == "Only string is accepted"

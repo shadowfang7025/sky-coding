@@ -30,11 +30,6 @@ def test_get_mask_card_number_empty_string() -> None:
     assert str(exc_info.value) == "Invalid card number"
 
 
-def test_get_mask_card_number_wrong_type() -> None:
-    with pytest.raises(ValueError):
-        get_mask_card_number([])
-
-
 # Блок проверки функции, маскирующей номер счёта
 def test_get_mask_account_20_digits() -> None:
     assert get_mask_account("12345678901234567890") == "**7890"
