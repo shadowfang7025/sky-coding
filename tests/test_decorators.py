@@ -11,7 +11,7 @@ def test_log_correct_console_output(capsys) -> None:
 
     divide(10, 2)
     captured = capsys.readouterr()
-    assert captured.out == "Функция divide успешно завершила работу с результатом: 5.0\n"
+    assert captured.out == "divide ok: 5.0\n"
 
 
 def test_log_error_console_output(capsys) -> None:
@@ -22,8 +22,7 @@ def test_log_error_console_output(capsys) -> None:
     with pytest.raises(ZeroDivisionError):
         divide(10, 0)
     captured = capsys.readouterr()
-    assert captured.out == ("При вызове функции divide с переданными позиционными аргументами (10, 0) "
-                            "и именованными аргументами {} произошла ошибка: ZeroDivisionError\n")
+    assert captured.out == "divide error: ZeroDivisionError. Inputs: (10, 0), {}\n"
 
 
 # Тесты вывода в файл
@@ -35,7 +34,7 @@ def test_log_correct_file_output(tmp_path) -> None:
         return num1 / num2
 
     divide(10, 2)
-    assert out.read_text(encoding="utf-8") == "Функция divide успешно завершила работу с результатом: 5.0\n"
+    assert out.read_text(encoding="utf-8") == "divide ok: 5.0\n"
 
 
 def test_log_error_file_output(tmp_path) -> None:
@@ -47,6 +46,4 @@ def test_log_error_file_output(tmp_path) -> None:
 
     with pytest.raises(ZeroDivisionError):
         divide(10, 0)
-    assert out.read_text(encoding="utf-8") == ("При вызове функции divide с переданными позиционными "
-                                               "аргументами (10, 0) и именованными аргументами {} "
-                                               "произошла ошибка: ZeroDivisionError\n")
+    assert out.read_text(encoding="utf-8") == "divide error: ZeroDivisionError. Inputs: (10, 0), {}\n"
