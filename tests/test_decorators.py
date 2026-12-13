@@ -1,3 +1,5 @@
+import pytest
+
 from src.decorators import log
 
 
@@ -17,9 +19,11 @@ def test_log_error_console_output(capsys) -> None:
     def divide(num1, num2):
         return num1 / num2
 
-    divide(10, 0)
+    with pytest.raises(ZeroDivisionError):
+        divide(10, 0)
     captured = capsys.readouterr()
-    assert captured.out == "При вызове функции divide произошла ошибка: ZeroDivisionError\n"
+    assert captured.out == ("При вызове функции divide с переданными позиционными аргументами (10, 0) "
+                            "и именованными аргументами {} произошла ошибка: ZeroDivisionError\n")
 
 
 # Тесты вывода в файл
@@ -41,5 +45,8 @@ def test_log_error_file_output(tmp_path) -> None:
     def divide(num1, num2):
         return num1 / num2
 
-    divide(10, 0)
-    assert out.read_text(encoding="utf-8") == "При вызове функции divide произошла ошибка: ZeroDivisionError\n"
+    with pytest.raises(ZeroDivisionError):
+        divide(10, 0)
+    assert out.read_text(encoding="utf-8") == ("При вызове функции divide с переданными позиционными "
+                                               "аргументами (10, 0) и именованными аргументами {} "
+                                               "произошла ошибка: ZeroDivisionError\n")

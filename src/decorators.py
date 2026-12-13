@@ -16,17 +16,21 @@ def log(filename: str | None = None) -> Callable[[Callable[P, R]], Callable[P, R
                 result = func(*args, **kwargs)
             except Exception as exc_info:
                 if not filename:
-                    print(f"При вызове функции {func.__name__} произошла ошибка: {type(exc_info).__name__}")
+                    print(f"При вызове функции {func.__name__} с переданными позиционными аргументами {args} "
+                          f"и именованными аргументами {kwargs} произошла ошибка: {type(exc_info).__name__}")
                 else:
                     with open(filename, "a", encoding="utf-8") as file:
-                        file.write(f"При вызове функции {func.__name__} произошла ошибка: {type(exc_info).__name__}\n")
+                        file.write(f"При вызове функции {func.__name__} с переданными позиционными "
+                                   f"аргументами {args} и именованными аргументами {kwargs} "
+                                   f"произошла ошибка: {type(exc_info).__name__}\n")
+                raise
             else:
                 if not filename:
                     print(f"Функция {func.__name__} успешно завершила работу с результатом: {result}")
                 else:
                     with open(filename, "a", encoding="utf-8") as file:
                         file.write(f"Функция {func.__name__} успешно завершила работу с результатом: {result}\n")
-            return
+            return result
 
         return wrapper
 
