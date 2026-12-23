@@ -11,7 +11,7 @@ headers = {
 }
 
 
-def valute_converter_to_rub(transaction: dict) -> float | str:
+def transaction_converter_to_rub(transaction: dict) -> float | str:
     """Выводит размер транзакции в рублях.
     Если транзакция в другой валюте, конвертирует в рубли по актуальному курсу."""
     if transaction == {}:

@@ -3,16 +3,16 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from src.external_api import valute_converter_to_rub
+from src.external_api import transaction_converter_to_rub
 
 
-def test_valute_converter_to_rub_from_rub(transaction_rub):
-    result = valute_converter_to_rub(transaction_rub)
+def test_transaction_converter_to_rub_from_rub(transaction_rub):
+    result = transaction_converter_to_rub(transaction_rub)
     assert result == 30000.00
 
 
 @patch("src.external_api.requests.request")
-def test_valute_converter_to_rub_from_usd(mock_request: Mock, transaction_usd: dict):
+def test_transaction_converter_to_rub_from_usd(mock_request: Mock, transaction_usd: dict):
     mock_request.return_value.status_code = 200
     mock_request.return_value.json.return_value = json.loads('{'
                                                              '"success":true,'
@@ -20,12 +20,12 @@ def test_valute_converter_to_rub_from_usd(mock_request: Mock, transaction_usd: d
                                                              '"base":"EUR",'
                                                              '"date":"2026-12-22",'
                                                              '"rates":{"USD":1.00,"RUB":90.00}}')
-    assert valute_converter_to_rub(transaction_usd) == 720000.00
+    assert transaction_converter_to_rub(transaction_usd) == 720000.00
     mock_request.assert_called_once()
 
 
 @patch("src.external_api.requests.request")
-def test_valute_converter_to_rub_from_eur(mock_request: Mock, transaction_eur: dict):
+def test_transaction_converter_to_rub_from_eur(mock_request: Mock, transaction_eur: dict):
     mock_request.return_value.status_code = 200
     mock_request.return_value.json.return_value = json.loads('{'
                                                              '"success":true,'
@@ -33,16 +33,16 @@ def test_valute_converter_to_rub_from_eur(mock_request: Mock, transaction_eur: d
                                                              '"base":"EUR",'
                                                              '"date":"2026-12-22",'
                                                              '"rates":{"USD":1.00,"RUB":90.00}}')
-    assert valute_converter_to_rub(transaction_eur) == 900000.00
+    assert transaction_converter_to_rub(transaction_eur) == 900000.00
     mock_request.assert_called_once()
 
 
-def test_valute_converter_to_rub_empty_dict():
-    assert valute_converter_to_rub({}) == "Incorrect transaction format"
+def test_transaction_converter_to_rub_empty_dict():
+    assert transaction_converter_to_rub({}) == "Incorrect transaction format"
 
 
-def test_valute_converter_to_rub_no_such_valute(transaction_gbp: dict):
-    assert valute_converter_to_rub(transaction_gbp) == "No transactions in such valute"
+def test_transaction_converter_to_rub_no_such_valute(transaction_gbp: dict):
+    assert transaction_converter_to_rub(transaction_gbp) == "No transactions in such valute"
 
 
 @pytest.fixture
