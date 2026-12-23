@@ -8,7 +8,7 @@ def load_transactions_from_json(path: str) -> list[dict]:
         return []
     with open(path, "r", encoding="utf-8") as input_file:
         transactions = json.load(input_file)
-        if isinstance(transactions, list) or len(transactions) == 0:
+        if not isinstance(transactions, list) or len(transactions) == 0:
             return []
         else:
             return transactions
