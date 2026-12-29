@@ -20,7 +20,7 @@ def load_transactions_from_json(path: str) -> list[dict]:
     if not os.path.exists(path):
         logger.error(f"Path {path} doesn't exists")
         return []
-    with (open(path, "r", encoding="utf-8") as input_file):
+    with open(path, "r", encoding="utf-8") as input_file:
         transactions = json.load(input_file)
         if not isinstance(transactions, list):
             logger.error("Incoming data isn't a list")
